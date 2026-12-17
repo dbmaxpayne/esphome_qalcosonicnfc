@@ -84,7 +84,9 @@ void PN5180::begin() {
   SPIDevice_->set_data_rate(spi::DATA_RATE_2MHZ);// Max is 7MHz
   SPIDevice_->set_mode(spi::MODE0);
   
-  this->SPIComponent_->setup();
+  // call() runs setup() and also updates the component state. Since ESPHome 2026.12
+  // the SPI bus only registers devices when is_ready() is true.
+  this->SPIComponent_->call();
   this->SPIComponent_->dump_config();
   this->SPIDevice_->spi_setup();
 }
